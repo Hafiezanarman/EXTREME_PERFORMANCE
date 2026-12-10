@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.6 — 2026-12-11
+
+- Restyled the WebUI as a dark purple glass console: deep violet background glows, translucent blurred panels, lavender typography and violet/magenta accents.
+- Updated live/offline bridge indicators, profile selection, consoles, buttons, tags, toast and scrollbars to the new theme.
+- Kept the banner hero and all profile, restore, stop, log and status behavior unchanged from v1.0.5.
+- Bumped `versionCode` to 106 and refreshed README/release metadata.
+
+## v1.0.5 — 2026-12-11
+
+- Restored the supplied EXTREME PERFORMANCE banner at the top of the WebUI. The file was already in `webroot/` but the redesigned page never referenced it.
+- Added responsive banner sizing for desktop and mobile layouts.
+- Kept all profile, restore, stop, log and status behavior unchanged from v1.0.4.
+- Bumped `versionCode` to 105 and refreshed README/release metadata.
+
 ## v1.0.4 — 2026-12-11
 
 - Made the WebUI interactive through the KernelSU/APatch `ksu.exec` root bridge; KsuWebUI Standalone provides the same bridge on Magisk.

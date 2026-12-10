@@ -1,6 +1,6 @@
 # EXTREME PERFORMANCE
 
-A conservative Magisk / KernelSU / KernelSU Next / APatch module by CJ7xGAMING. Version v1.0.4, module ID `extreme_performance`.
+A conservative Magisk / KernelSU / KernelSU Next / APatch module by CJ7xGAMING. Version v1.0.6, module ID `extreme_performance`.
 
 ## What it does
 
@@ -20,7 +20,23 @@ KernelSU family and APatch managers expose a root JavaScript bridge (`ksu.exec`)
 - Restore (`action.sh restore`) and daemon stop (`action.sh stop`), each with a two-tap confirmation.
 - Honest error output and exit codes; the page never invents device readings.
 
+The supplied `banner.png` is displayed as a responsive hero at the top of the page. It was already inside `webroot/` in earlier releases but the redesigned Device Console did not reference it; v1.0.5 restored the banner without changing any tuning behavior. v1.0.6 restyles the whole console as a dark purple glass interface with translucent blurred panels, violet accents and a matching banner frame.
+
 If the root bridge is unavailable (for example when `index.html` is opened in a normal browser), the page automatically falls back to read-only mode and keeps the prepared-command copy button. Magisk has no built-in module WebUI; install a compatible host such as KsuWebUI Standalone to open this page with the same root bridge, or use the module's Action screen. `action.sh status` is read-only and does not add duplicate detection lines to the log.
+
+## v1.0.6 highlights
+
+- Restyled the WebUI as a dark purple glass console: deep violet background glows, translucent blurred panels, lavender typography and violet/magenta accents.
+- Updated every control state to match the theme, including live/offline bridge indicators, selected profiles, consoles, buttons, tags, toast and scrollbars.
+- Kept the banner hero and all profile, restore, stop, log and status behavior unchanged from v1.0.5.
+- Bumped `versionCode` to 106.
+
+## v1.0.5 highlights
+
+- Restored the EXTREME PERFORMANCE banner at the top of the WebUI; the file was present in `webroot/` but never referenced by the page.
+- Added responsive banner sizing and spacing for desktop and mobile layouts.
+- Kept all profile, restore, stop, log and status behavior unchanged from v1.0.4.
+- Bumped `versionCode` to 105.
 
 ## v1.0.4 highlights
 
@@ -33,13 +49,13 @@ If the root bridge is unavailable (for example when `index.html` is opened in a 
 
 ## Magisk update notifications
 
-`module.prop` points Magisk to `update.json`. The JSON advertises version v1.0.4 (versionCode 104), and the ZIP URL points to the repository root. For Magisk to retrieve it, publish both `update.json` and `EXTREME_PERFORMANCE-v1.0.4.zip` on the repository default branch. Future releases must increase `versionCode`, update the JSON, and replace the ZIP at the advertised URL.
+`module.prop` points Magisk to `update.json`. The JSON advertises version v1.0.6 (versionCode 106), and the ZIP URL points to the repository root. For Magisk to retrieve it, publish both `update.json` and `EXTREME_PERFORMANCE-v1.0.6.zip` on the repository default branch. Future releases must increase `versionCode`, update the JSON, and replace the ZIP at the advertised URL.
 
 ## Install
 
-1. Flash `EXTREME_PERFORMANCE-v1.0.4.zip` in Magisk, KernelSU / KernelSU Next, or APatch. Flashing over an older version restores its saved values before replacing files.
+1. Flash `EXTREME_PERFORMANCE-v1.0.6.zip` in Magisk, KernelSU / KernelSU Next, or APatch. Flashing over an older version restores its saved values before replacing files.
 2. Reboot.
-3. Open the module WebUI (KernelSU/APatch) or use the Action button for status, profile selection, log tail, stopping the daemon, or restoring backed-up values.
+3. Open the module WebUI (KernelSU/APatch, or KsuWebUI Standalone on Magisk) or use the Action button for status, profile selection, log tail, stopping the daemon, or restoring backed-up values.
 4. Inspect `/data/local/tmp/extreme_performance.log` for the daemon's own telemetry.
 
 Enable/disable automatic game profile detection in `config/settings.conf`. Recognized package IDs are listed in `config/whitelist.conf`.
