@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.0.4 — 2026-12-11
+
+- Made the WebUI interactive through the KernelSU/APatch `ksu.exec` root bridge; KsuWebUI Standalone provides the same bridge on Magisk.
+- Added live status, direct profile apply, a 120-line log tail, restore and daemon stop controls.
+- Added two-tap confirmation for restore and stop instead of relying on WebView dialogs.
+- Added automatic read-only fallback when the WebView has no root bridge.
+- Removed duplicate detection logging from `action.sh status`, keeping WebUI refreshes lightweight.
+- Added WebUI root-bridge detection, error/exit-code display and short status summaries.
+- Bumped `versionCode` to 104 and refreshed README/release metadata.
+
+## v1.0.3 — 2026-12-11
+
+- Fixed the backup parser bug that prevented any schedutil rate-limit change from being applied in v1.0.2.
+- Made upgrades safe: the installer stops the previous daemon and restores its backed-up values before replacing module files.
+- Game detection now matches only the resumed/focused activity instead of the whole activity dump, avoiding false GAMING sessions from recent-task history.
+- `restore_all` now keeps entries that could not be written and retries them later instead of dropping the backup.
+- Reduced telemetry log writes to every 15 poll cycles (~5 minutes) while game detection remains at 20 seconds; both values are configurable.
+- Made module path resolution work when entry scripts are launched from a relative path.
+- Expanded `action.sh status` with daemon state, CPU scaling limits, GPU available frequencies, block devices and swap, and added `action.sh stop`.
+- Added post-write reversion on validation failure and an upgrade-safe standalone installer.
+- Bumped `versionCode` to 103 and refreshed README/release metadata.
+
 ## v1.0.2 — 2026-12-10
 
 - Redesigned the WebUI as a responsive Device Console with a profile-command helper, clearer monitoring scope, and improved mobile/accessibility behavior.
